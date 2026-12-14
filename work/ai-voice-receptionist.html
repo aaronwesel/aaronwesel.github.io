@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI voice receptionist — Aaron Wesel</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Aaron Wesel</a>
+      <nav aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#certs">Certifications</a>
+        <a href="../resume.pdf">Resume</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article">
+    <div class="wrap narrow">
+      <h1>AI voice receptionist</h1>
+      <p class="meta">Role: Architect and developer · Gemini Live · DeepSeek · Deepgram · OpenAI · Shopify · Lua/FreeSWITCH</p>
+
+      <h2>Problem</h2>
+      <p>
+        Small businesses miss calls and lose orders when nobody can answer. A useful phone agent
+        has to do more than talk — it needs to look up real products, take an order, hand off
+        to a person, and hang up cleanly, all in realtime and without inventing facts.
+      </p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li>A multi-tenant voice agent answering live calls on four production domains.</li>
+        <li>Gemini Live realtime tool calling with tools for <code>lookup_product</code>, <code>save_order_draft</code>, <code>create_order</code>, <code>transfer</code>, and <code>hangup</code>, letting callers place Shopify orders by phone.</li>
+        <li>Grounded answers from a synced product catalog and self-learning FAQs, so the agent answers from tenant data instead of guessing.</li>
+        <li>Realtime call handling: barge-in, filler audio, and DTMF fallback when speech recognition fails.</li>
+        <li>Swappable STT, TTS, and LLM providers per tenant so each domain can choose cost and quality trade-offs independently.</li>
+      </ul>
+
+      <h2>Related AI work</h2>
+      <ul>
+        <li><strong>AI help for live calls:</strong> transcribes only new call audio since the last click and drafts the agent's next reply, with a facts-only caller enrichment step so drafts never rely on invented data.</li>
+        <li><strong>Website chat and SMS agents:</strong> one knowledge base across phone, chat, and SMS, with human handoff on low confidence and live library-system lookups (accounts, overdue items, catalog).</li>
+        <li><strong>Integrations hub:</strong> self-service OAuth 2.0 connections for HubSpot, Google Workspace, Slack, and custom API clients; one OAuth app serves every tenant, with queued event fan-out and HMAC-signed inbound webhooks that can trigger actions such as SMS sending.</li>
+      </ul>
+
+      <h2>Design notes</h2>
+      <ul>
+        <li>Tool calls are the boundary between conversation and side effects: the model can draft, but order creation, transfer, and hangup go through explicit, validated tools.</li>
+        <li>Knowledge is scoped per tenant and refreshed from source systems rather than hard-coded in prompts.</li>
+        <li>Provider choices are configuration, not forks, so a tenant can change STT/TTS/LLM without code changes.</li>
+      </ul>
+
+      <h2>Outcome</h2>
+      <p>
+        Callers on live domains get answered around the clock, product questions resolve from
+        tenant data, and orders can be placed over the phone with a human transfer available at
+        any point.
+      </p>
+
+      <div class="callout">
+        Source code and customer data are private. This write-up is sanitized and contains no
+        tenant identifiers, credentials, or customer conversations.
+      </div>
+
+      <p><a href="../#work">&larr; Back to selected work</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Aaron Wesel · <a href="../resume.pdf">Resume</a> · <a href="https://www.credly.com/users/aaron-wesel/badges">Credly</a> · <a href="https://github.com/aaronwesel">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PBX.BulkBuys platform — Aaron Wesel</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Aaron Wesel</a>
+      <nav aria-label="Primary">
+        <a href="../#work">Work</a>
+        <a href="../#skills">Skills</a>
+        <a href="../#certs">Certifications</a>
+        <a href="../resume.pdf">Resume</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="article">
+    <div class="wrap narrow">
+      <h1>PBX.BulkBuys platform</h1>
+      <p class="meta">Role: Architect, operator, and support lead · Multi-tenant communications platform · 18 customer domains</p>
+
+      <h2>Context</h2>
+      <p>
+        PBX.BulkBuys is a multi-tenant unified communications and AI platform. Each tenant gets
+        its own phone system, messaging, voicemail, fax, recordings, billing, and AI features
+        from shared infrastructure. I designed, built, and continue to operate it end to end —
+        identity, servers, microservices, security, production support, and automation.
+      </p>
+
+      <h2>Architecture</h2>
+      <ul>
+        <li><strong>Application:</strong> Laravel and PHP with Inertia/Vue, a large relational schema (~270 tables, 1,000+ routes), and queued background workers.</li>
+        <li><strong>Telephony:</strong> FreeSWITCH with Lua dialplans and Event Socket Library control; SIP/RTP edge hardened per tenant.</li>
+        <li><strong>Data and messaging:</strong> PostgreSQL, Redis, Laravel Horizon, and WebSockets.</li>
+        <li><strong>Tenant model:</strong> Strict per-tenant credential isolation, record-level access scoping, and fail-closed behavior for redundant-server jobs.</li>
+      </ul>
+
+      <h2>Security and compliance</h2>
+      <ul>
+        <li>Designed a HIPAA mode with BAA tracking, PHI access logging, and an AI-provider allow-list so data only reaches approved providers.</li>
+        <li>Optional two-factor authentication, fail2ban, and hardened SIP/network edge.</li>
+        <li>Identified and documented a real cross-tenant provisioning credential-exposure path, then fixed it with domain-pinned credentials and token-based device URLs.</li>
+        <li>Separated action permissions from record-scope permissions so "can view all records" is never confused with "can change a setting."</li>
+      </ul>
+
+      <h2>Release and operations</h2>
+      <ul>
+        <li>Built 150+ versioned, idempotent update steps for live servers. Each step is best-effort so one failing host service cannot break an upgrade.</li>
+        <li>Led root-cause analysis on live incidents, including a 3,000-message SMS reply loop (fixed with replay guards and reply caps) and a mail-queue stall (patched, linted, and verified).</li>
+        <li>Added health watchdogs that alert through email and Slack before customers notice problems.</li>
+        <li>Standardized phone provisioning for Yealink, Grandstream, Polycom, and NEC with per-tenant cloud sites; built a Kotlin/Linphone mobile softphone with push notifications.</li>
+      </ul>
+
+      <h2>Identity and infrastructure</h2>
+      <ul>
+        <li>Managed IAM with Active Directory and Azure, server provisioning, and microservice deployments.</li>
+        <li>Handled IT procurement across sourcing, vendor negotiation, and hardware standardization.</li>
+      </ul>
+
+      <h2>Outcome</h2>
+      <p>
+        18 customer domains run on a single platform. Releases are versioned and repeatable,
+        incidents are investigated to root cause, and tenant boundaries are enforced in code
+        rather than by convention.
+      </p>
+
+      <div class="callout">
+        Source code and customer data are private. This write-up is sanitized and contains no
+        tenant identifiers, credentials, or proprietary implementation details.
+      </div>
+
+      <p><a href="../#work">&larr; Back to selected work</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>&copy; Aaron Wesel · <a href="../resume.pdf">Resume</a> · <a href="https://www.credly.com/users/aaron-wesel/badges">Credly</a> · <a href="https://github.com/aaronwesel">GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
